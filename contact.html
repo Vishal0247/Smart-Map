@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Map • Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="page">
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">✉️ Contact</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="nav">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="maps.html">Map View</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link active" href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-card glass-panel animate-up" style="max-width:680px; margin:auto">
+      <h1 class="hero-title" style="font-size: 36px; margin-bottom: 8px;">We'd love to hear from you</h1>
+      <p class="hero-sub" style="margin-bottom: 30px;">Share feedback, report an issue, or ask a question. Our support team responds within 24 hours.</p>
+
+      <form id="contactForm">
+        <div class="form-row">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" placeholder="John Doe" required />
+        </div>
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="john@example.com" required />
+        </div>
+        <div class="form-row">
+          <label for="topic">Inquiry Topic</label>
+          <select id="topic">
+            <option>General Support</option>
+            <option>Bug Report</option>
+            <option>Feature Request</option>
+            <option>Partnerships</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="Type your detailed message here..." required></textarea>
+        </div>
+        <div class="form-actions" style="margin-top:20px;">
+          <button type="submit" class="btn-primary" style="width: 100%;">Send Secure Message</button>
+        </div>
+      </form>
+      <div id="contactToast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const contactToast = document.getElementById('contactToast');
+    function ctoast(msg){
+      contactToast.textContent = msg;
+      contactToast.classList.add('show');
+      setTimeout(()=>contactToast.classList.remove('show'), 2500);
+    }
+    if(contactForm){
+      contactForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        ctoast('Message sent successfully. We will be in touch!');
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>

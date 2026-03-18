@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Map • Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">Smart Maps</div>
+    <nav class="nav">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link active" href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="hero" style="justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="hero-card glass-panel animate-up" style="max-width: 450px; text-align: center; padding: 40px;">
+      <h1 class="hero-title" style="font-size: 32px; margin-bottom: 8px;">Welcome Back</h1>
+      <p class="hero-sub" style="margin-bottom: 30px; font-size: 15px;">Login step into the real-time community dashboard to help drop pins securely.</p>
+
+      <form id="loginForm" style="text-align: left;">
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="example@gmail.com" required style="background: rgba(0,0,0,0.4);" />
+        </div>
+        <div class="form-row" style="margin-bottom: 30px;">
+          <label for="password">Encrypted Password</label>
+          <input id="password" type="password" placeholder="••••••••" required style="background: rgba(0,0,0,0.4);" />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Authenticate Session</button>
+      </form>
+      
+      <p style="margin-top: 24px; color: #9ca3af; font-size: 14px;">
+        Don't have an account? <a href="register.html" style="color: var(--accent-1); text-decoration: none; font-weight: 600;">Create one totally free</a>
+      </p>
+      <div id="authError" style="color: #f43f5e; background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.2); padding: 10px; border-radius: 8px; font-size: 14px; margin-top: 20px; display: none;"></div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errorDiv = document.getElementById('authError');
+      errorDiv.style.display = 'none';
+      
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('smartMapToken', data.token);
+          localStorage.setItem('smartMapUser', JSON.stringify(data.user));
+          window.location.href = 'dashboard.html';
+        } else {
+          errorDiv.textContent = data.error || 'Invalid credentials';
+          errorDiv.style.display = 'block';
+        }
+      } catch (err) {
+        errorDiv.textContent = 'Server is offline. Ensure you ran `node server.js`!';
+        errorDiv.style.display = 'block';
+      }
+    });
+
+    // Auto-login redirect if token exists
+    if(localStorage.getItem('smartMapToken')) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

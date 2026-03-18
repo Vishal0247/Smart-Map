@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Resource Locator | Next-Gen Maps</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="page">
+
+  <!-- Background Orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">Smart Maps</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav class="nav">
+      <a href="home.html" class="nav-link active">Home</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="maps.html" class="nav-link">Map View</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main class="hero hero-home">
+    <div class="hero-badge">✨ V2.0 Now Live — Smarter, Faster, Better</div>
+
+    <h1 class="hero-title animate-up">Navigate Your World with Next-Gen Intelligence</h1>
+    <p class="hero-sub animate-up" style="animation-delay: 0.2s; max-width: 600px; margin: 0 auto 40px;">Unleash the
+      power of real-time data. Locate critical resources like hospitals, EV chargers, and safety zones instantly on our
+      beautiful, smart map.</p>
+
+    <div class="cta-group animate-up" style="animation-delay: 0.4s;">
+      <a href="dashboard.html" class="btn-primary">Open Dashboard</a>
+      <a href="about.html" class="btn-outlined">Explore Features</a>
+    </div>
+
+    <div class="cards-container animate-up" style="animation-delay: 0.6s;">
+      <!-- Card 1 -->
+      <div class="feature-card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:28px;height:28px;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <h3 class="ft-title" style="color:#f3f4f6; font-size:22px; margin-bottom:12px;">Precision Discovery</h3>
+        <p class="ft-desc" style="color:#9ca3af; font-size:15px; line-height:1.6;">AI-powered algorithms help you find
+          highly specific resources like 24/7 pharmacies, open EV chargers, and safe routing.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="feature-card">
+        <div class="icon-box"
+          style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2)); color: #34d399;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:28px;height:28px;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h3 class="ft-title" style="color:#f3f4f6; font-size:22px; margin-bottom:12px;">Real-Time Sync</h3>
+        <p class="ft-desc" style="color:#9ca3af; font-size:15px; line-height:1.6;">Data feeds instantly stream weather
+          overlays, community alerts, and route disruptions live onto your dashboard.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="feature-card">
+        <div class="icon-box"
+          style="background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(251, 113, 133, 0.2)); color: #fb7185;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="width:28px;height:28px;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3 class="ft-title" style="color:#f3f4f6; font-size:22px; margin-bottom:12px;">Safety First</h3>
+        <p class="ft-desc" style="color:#9ca3af; font-size:15px; line-height:1.6;">Get hyper-local safety scoring,
+          police station proximity mapping, and community-verified danger zones dynamically.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer
+    style="text-align: center; padding: 40px; color: #9ca3af; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto; backdrop-filter: blur(10px); z-index: 10;">
+    <div style="margin-bottom: 15px;">
+      <a href="about.html" style="color: #d1d5db; text-decoration: none; margin: 0 15px; font-weight: 500;">About Us</a>
+      <a href="contact.html" style="color: #d1d5db; text-decoration: none; margin: 0 15px; font-weight: 500;">Contact &
+        Feedback</a>
+      <a href="dashboard.html"
+        style="color: #d1d5db; text-decoration: none; margin: 0 15px; font-weight: 500;">Analytics</a>
+    </div>
+    <p>&copy; 2026 Smart Maps. All rights reserved. Enhancing global routing with live data.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Simple 3D tilt effect for feature cards
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -10;
+        const rotateY = ((x - centerX) / centerX) * 10;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    });
+
+    // Simple interaction to add radial gradient following mouse in cards
+    document.head.insertAdjacentHTML("beforeend", `<style>
+      .feature-card::after {
+        content: ""; height: 100%; width: 100%;
+        left: 0; top: 0; position: absolute; z-index: -1;
+        opacity: 0; transition: opacity 500ms;
+        background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
+      }
+      .feature-card:hover::after { opacity: 1; }
+    </style>`);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Map • Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page">
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">📊 Dashboard</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="nav">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="maps.html">Map View</a>
+      <a class="nav-link active" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="#" id="logoutBtn" style="color: #f43f5e;">Sign Out</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-card">
+      <h1 class="hero-title animate-up">Community Insights Center</h1>
+      <p class="hero-sub animate-up" style="animation-delay: 0.1s;">Live analytics, verified reports, and regional metrics updated dynamically.</p>
+
+      <section class="features-row animate-up" id="statsRow" aria-label="Stats" style="animation-delay: 0.2s;">
+        <div class="feature" id="statTotal">
+          <div class="ft-title">Total Reports Active</div>
+          <div class="ft-sub"><span id="countTotal">0</span></div>
+        </div>
+        <div class="feature" id="statFloods">
+          <div class="ft-title">Critical Floods</div>
+          <div class="ft-sub"><span id="countFloods" style="background: linear-gradient(135deg, #60a5fa, #3b82f6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">0</span></div>
+        </div>
+        <div class="feature" id="statAccidents">
+          <div class="ft-title">Road Accidents</div>
+          <div class="ft-sub"><span id="countAccidents" style="background: linear-gradient(135deg, #f43f5e, #fda4af); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">0</span></div>
+        </div>
+        <div class="feature" id="statTraffic">
+          <div class="ft-title">Heavy Traffic</div>
+          <div class="ft-sub"><span id="countTraffic" style="background: linear-gradient(135deg, #f59e0b, #fbbf24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">0</span></div>
+        </div>
+      </section>
+
+      <section class="glass-panel animate-up" style="margin-top:30px; animation-delay: 0.4s;">
+        <div class="features-row" style="align-items:flex-end; margin-bottom: 20px;">
+          <div class="form-row" style="min-width:180px">
+            <label>Event Type</label>
+            <select id="filterType">
+              <option value="All" selected>All Reports</option>
+              <option value="Flood">🌊 Flood</option>
+              <option value="Accident">🚗 Accident</option>
+              <option value="Traffic">🚦 Heavy Traffic</option>
+            </select>
+          </div>
+          <div class="form-row" style="min-width:180px">
+            <label>Severity Level</label>
+            <select id="filterSeverity">
+              <option value="All" selected>All Levels</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">💥 High</option>
+            </select>
+          </div>
+          <div style="margin-left:auto; margin-bottom: 20px;">
+            <a class="btn-primary" href="maps.html">Live Map Overlay →</a>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="reportsTable">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <th style="padding: 15px; color: #9ca3af; font-size: 13px; text-transform: uppercase; text-align: left;">Type</th>
+                <th style="padding: 15px; color: #9ca3af; font-size: 13px; text-transform: uppercase; text-align: left;">Severity</th>
+                <th style="padding: 15px; color: #9ca3af; font-size: 13px; text-transform: uppercase; text-align: left;">Context</th>
+                <th style="padding: 15px; color: #9ca3af; font-size: 13px; text-transform: uppercase; text-align: left;">Verifications</th>
+                <th style="padding: 15px; color: #9ca3af; font-size: 13px; text-transform: uppercase; text-align: left;">Time Dropped</th>
+                <th style="padding: 15px; color: #9ca3af; font-size: 13px; text-transform: uppercase; text-align: left;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="reportsBody" style="font-size: 14px; color: #d1d5db;"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    let globalReports = [];
+
+    // Protect Dashboard Route
+    const token = localStorage.getItem('smartMapToken');
+    const userStr = localStorage.getItem('smartMapUser');
+    if(!token) {
+      window.location.href = 'login.html';
+    } else if (userStr) {
+      try {
+        const user = JSON.parse(userStr);
+        document.querySelector('.hero-title').innerHTML = `Welcome back, <span style="background: linear-gradient(135deg, #60a5fa, #c084fc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">${user.name}</span>!`;
+      } catch(e) {}
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('smartMapToken');
+      localStorage.removeItem('smartMapUser');
+      window.location.href = 'login.html';
+    });
+
+    function applyStats(list){
+      document.getElementById('countTotal').textContent = list.length;
+      document.getElementById('countFloods').textContent = list.filter(r=>r.type==='Flood').length;
+      document.getElementById('countAccidents').textContent = list.filter(r=>r.type==='Accident').length;
+      if(document.getElementById('countTraffic')) document.getElementById('countTraffic').textContent = list.filter(r=>r.type==='Traffic').length;
+    }
+    
+    function renderTable(list){
+      const body = document.getElementById('reportsBody');
+      body.innerHTML = list.length === 0 ? '<tr><td colspan="6" style="text-align:center; padding: 30px; color:#6b7280;">No reports found matching your criteria.</td></tr>' :
+      list.map(r=>`<tr>
+        <td style="padding: 15px;"><strong>${r.type}</strong></td>
+        <td style="padding: 15px;"><span style="color: ${r.severity==='High'?'#f87171':r.severity==='Low'?'#34d399':'#fbbf24'}">${r.severity}</span></td>
+        <td style="padding: 15px; max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.notes||'-'}</td>
+        <td style="padding: 15px; font-weight: 700; color: #34d399;">👍 ${r.upvotes || 0}</td>
+        <td style="padding: 15px; color:#9ca3af; font-size:13px">${new Date(r.ts).toLocaleString()}</td>
+        <td style="padding: 15px;"><button class="btn-upvote" onclick="upvoteReport(${r.id})">Verify</button></td>
+      </tr>`).join('');
+    }
+    
+    async function upvoteReport(id) {
+      try {
+        const res = await fetch(`/api/reports/${id}/upvote`, {
+          method: 'POST',
+          headers: {'Authorization': `Bearer ${token}`}
+        });
+        if(res.ok) sync(); // Refresh cleanly
+      } catch(e) { console.error(e); }
+    }
+    
+    function filterReports(list){
+      const t = document.getElementById('filterType').value;
+      const s = document.getElementById('filterSeverity').value;
+      return list.filter(r => (t==='All'||r.type===t) && (s==='All'||r.severity===s));
+    }
+    
+    async function sync(){
+      try {
+        const res = await fetch('/api/reports');
+        if (res.ok) {
+          globalReports = await res.json();
+          globalReports.sort((a,b)=> b.ts - a.ts);
+          applyStats(globalReports);
+          renderTable(filterReports(globalReports));
+        } else {
+          // Token might be expired or server error
+          if(res.status === 401 || res.status === 403) {
+            localStorage.removeItem('smartMapToken');
+            window.location.href = 'login.html';
+          }
+        }
+      } catch(e) {
+        console.error('Failed to sync. Server offline.');
+      }
+    }
+    
+    document.getElementById('filterType').addEventListener('change', () => renderTable(filterReports(globalReports)));
+    document.getElementById('filterSeverity').addEventListener('change', () => renderTable(filterReports(globalReports)));
+    sync();
+  </script>
+</body>
+</html>
