@@ -59,7 +59,14 @@ http://localhost:3000
 
 ## 📸 Preview
 
-*Add your project screenshot here*
+<img width="1907" height="868" alt="image" src="https://github.com/user-attachments/assets/1bf5c6b7-bf5f-4e0c-b2fb-3f3cee9729e5" />
+<img width="1916" height="873" alt="image" src="https://github.com/user-attachments/assets/3591ddd6-3f66-4dd2-8dac-9f889950980e" />
+<img width="1919" height="869" alt="image" src="https://github.com/user-attachments/assets/fa0755a3-ba92-4c78-aaf1-60cc23354140" />
+<img width="1919" height="874" alt="image" src="https://github.com/user-attachments/assets/d996d572-8fc7-4bfa-ac51-d209f18f85d1" />
+
+
+
+
 
 ---
 
@@ -67,7 +74,7 @@ http://localhost:3000
 
 * 🌐 Real-time updates using WebSockets
 * 📱 Mobile app version
-* 🧠 Advanced machine learning predictions
+* 🧠 Report Live Acidents, Heavy Traffic, Flood
 * 🌍 Multi-city scalability
 
 ---
