@@ -86,4 +86,4 @@ This project is open-source and available under the MIT License.
 
 ## 👨‍💻 Author
 **Vishal Tiwari**
-B.Tech CSE | Full-Stack Developer | AI Enthusiast
+B.Tech | Computer Science And Engineering
